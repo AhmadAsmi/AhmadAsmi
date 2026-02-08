@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ahmad Alasmi — Software Engineer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Playfair+Display:wght@700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #111111;
+            --secondary: #555555;
+            --accent: #1a1a2e;
+            --light-bg: #f8f8f8;
+            --border: #e0e0e0;
+            --white: #ffffff;
+            --tag-bg: #f0f0f0;
+            --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.08);
+            --shadow-lg: 0 10px 40px rgba(0,0,0,0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            color: var(--primary);
+            background: var(--light-bg);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ==================== HEADER ==================== */
+        .hero {
+            background: var(--accent);
+            color: var(--white);
+            padding: 80px 0 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.02);
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -40%;
+            left: -10%;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.015);
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 0 32px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content {
+            display: flex;
+            align-items: flex-start;
+            gap: 40px;
+        }
+
+        .hero-avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.12);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 38px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            flex-shrink: 0;
+            border: 3px solid rgba(255,255,255,0.15);
+        }
+
+        .hero-text h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 42px;
+            font-weight: 800;
+            letter-spacing: 0.5px;
+            margin-bottom: 6px;
+            line-height: 1.15;
+        }
+
+        .hero-text .title {
+            font-size: 15px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            opacity: 0.7;
+            margin-bottom: 20px;
+        }
+
+        .hero-contacts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-top: 4px;
+        }
+
+        .hero-contacts a,
+        .hero-contacts span {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            font-size: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color 0.2s;
+        }
+
+        .hero-contacts a:hover {
+            color: #fff;
+        }
+
+        .hero-contacts svg {
+            width: 16px;
+            height: 16px;
+            opacity: 0.6;
+            flex-shrink: 0;
+        }
+
+        /* ==================== SUMMARY ==================== */
+        .summary-section {
+            background: var(--white);
+            border-bottom: 1px solid var(--border);
+            padding: 48px 0;
+        }
+
+        .summary-text {
+            font-size: 16px;
+            color: var(--secondary);
+            line-height: 1.85;
+            max-width: 880px;
+        }
+
+        /* ==================== SECTIONS ==================== */
+        .section {
+            padding: 56px 0;
+            border-bottom: 1px solid var(--border);
+            background: var(--white);
+        }
+
+        .section:last-child {
+            border-bottom: none;
+        }
+
+        .section-alt {
+            background: var(--light-bg);
+        }
+
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            font-weight: 800;
+            margin-bottom: 36px;
+            letter-spacing: 0.3px;
+            position: relative;
+            padding-bottom: 14px;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 3px;
+            background: var(--accent);
+            border-radius: 2px;
+        }
+
+        /* ==================== SKILLS ==================== */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(420px, 1fr));
+            gap: 24px;
+        }
+
+        .skill-card {
+            padding: 24px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            transition: box-shadow 0.3s, transform 0.2s;
+        }
+
+        .skill-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .skill-card h3 {
+            font-size: 15px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            letter-spacing: 0.3px;
+        }
+
+        .skill-card p {
+            font-size: 14px;
+            color: var(--secondary);
+            line-height: 1.7;
+        }
+
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+        }
+
+        .skill-tag {
+            background: var(--tag-bg);
+            color: var(--primary);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        /* ==================== EXPERIENCE ==================== */
+        .timeline {
+            position: relative;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: var(--border);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 36px;
+            padding-bottom: 44px;
+        }
+
+        .timeline-item:last-child {
+            padding-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -5px;
+            top: 8px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: var(--accent);
+            border: 3px solid var(--white);
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+
+        .timeline-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 6px;
+        }
+
+        .timeline-company {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: 0.2px;
+        }
+
+        .timeline-date {
+            font-size: 13px;
+            color: var(--secondary);
+            font-weight: 500;
+            background: var(--tag-bg);
+            padding: 4px 14px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .timeline-role {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 4px;
+            opacity: 0.85;
+        }
+
+        .timeline-location {
+            font-size: 13px;
+            color: var(--secondary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .timeline-location svg {
+            width: 14px;
+            height: 14px;
+            opacity: 0.5;
+        }
+
+        .timeline-desc {
+            font-size: 14px;
+            color: var(--secondary);
+            line-height: 1.75;
+        }
+
+        /* ==================== EDUCATION ==================== */
+        .edu-card {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 16px;
+            padding: 28px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .edu-info h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .edu-info .edu-university {
+            font-size: 15px;
+            color: var(--secondary);
+            font-weight: 500;
+            margin-bottom: 4px;
+        }
+
+        .edu-info .edu-location {
+            font-size: 13px;
+            color: var(--secondary);
+        }
+
+        .edu-info .edu-detail {
+            font-size: 14px;
+            color: var(--secondary);
+            margin-top: 8px;
+            line-height: 1.7;
+        }
+
+        .edu-date {
+            font-size: 13px;
+            color: var(--secondary);
+            font-weight: 500;
+            background: var(--tag-bg);
+            padding: 4px 14px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        /* ==================== PROJECTS ==================== */
+        .projects-grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .project-card {
+            padding: 28px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            transition: box-shadow 0.3s, transform 0.2s;
+        }
+
+        .project-card:hover {
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .project-card h3 {
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .project-card p {
+            font-size: 14px;
+            color: var(--secondary);
+            line-height: 1.75;
+        }
+
+        .other-projects {
+            margin-top: 32px;
+        }
+
+        .other-projects h3 {
+            font-size: 16px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        .other-projects-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .other-project-tag {
+            background: var(--tag-bg);
+            color: var(--primary);
+            padding: 8px 18px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 500;
+            border: 1px solid var(--border);
+        }
+
+        /* ==================== REFERENCES ==================== */
+        .references-text {
+            font-size: 15px;
+            color: var(--secondary);
+            font-style: italic;
+        }
+
+        /* ==================== FOOTER ==================== */
+        .footer {
+            background: var(--accent);
+            color: rgba(255,255,255,0.5);
+            text-align: center;
+            padding: 28px 0;
+            font-size: 13px;
+        }
+
+        /* ==================== PRINT ==================== */
+        @media print {
+            .hero { padding: 40px 0 30px; }
+            .section { padding: 32px 0; }
+            .project-card:hover,
+            .skill-card:hover { box-shadow: none; transform: none; }
+            body { background: #fff; }
+            .section-alt { background: #fff; }
+        }
+
+        /* ==================== RESPONSIVE ==================== */
+        @media (max-width: 768px) {
+            .hero { padding: 48px 0 40px; }
+            .hero-content { flex-direction: column; gap: 24px; align-items: center; text-align: center; }
+            .hero-contacts { justify-content: center; }
+            .hero-text h1 { font-size: 32px; }
+            .skills-grid { grid-template-columns: 1fr; }
+            .timeline::before { display: none; }
+            .timeline-item { padding-left: 0; }
+            .timeline-item::before { display: none; }
+            .timeline-header { flex-direction: column; }
+            .edu-card { flex-direction: column; }
+            .container { padding: 0 20px; }
+            .section-title { font-size: 24px; }
+        }
+
+        /* ==================== ANIMATIONS ==================== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease forwards;
+            opacity: 0;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HERO ==================== -->
+    <header class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-avatar">AA</div>
+                <div class="hero-text">
+                    <h1>Ahmad Alasmi</h1>
+                    <div class="title">Software Engineer</div>
+                    <div class="hero-contacts">
+                        <a href="tel:+971564664726">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
+                            +971 564 664 726
+                        </a>
+                        <a href="mailto:ahmadalasmi95.ite@gmail.com">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                            ahmadalasmi95.ite@gmail.com
+                        </a>
+                        <span>
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            Abu Dhabi, United Arab Emirates
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== SUMMARY ==================== -->
+    <section class="summary-section">
+        <div class="container">
+            <p class="summary-text">
+                Results-driven Software and Information Systems Engineer with over 6 years of experience in developing and maintaining high-performance web applications, along with solid experience in building and supporting banking systems. Strong background in analyzing requirements, solving software challenges, and delivering scalable, maintainable solutions using modern development tools and frameworks. Proficient in the full software development lifecycle (SDLC), API integrations, and database design. Collaborative team player experienced in Agile environments, focused on delivering secure and user-friendly applications. Holds a Bachelor's degree in Software Engineering from Damascus University and is committed to continuous learning and technical excellence.
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================== SKILLS ==================== -->
+    <section class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <h3>Frontend Development</h3>
+                    <p>Extensive experience in developing responsive, user-friendly interfaces using modern frameworks and libraries.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Angular</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">jQuery</span>
+                        <span class="skill-tag">HTML5</span>
+                        <span class="skill-tag">CSS3</span>
+                        <span class="skill-tag">RxJS</span>
+                        <span class="skill-tag">Angular Material</span>
+                        <span class="skill-tag">Ngx-Bootstrap</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>Backend Development</h3>
+                    <p>Proficient in building robust backend services with a solid foundation in Object-Oriented Programming (OOP).</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">ASP.NET Core</span>
+                        <span class="skill-tag">C#</span>
+                        <span class="skill-tag">C++</span>
+                        <span class="skill-tag">Entity Framework Core</span>
+                        <span class="skill-tag">Swagger</span>
+                        <span class="skill-tag">Hangfire</span>
+                        <span class="skill-tag">RabbitMQ</span>
+                        <span class="skill-tag">Apache Kafka</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>Database Management</h3>
+                    <p>Strong knowledge including schema design, stored procedures, query optimization, and transactional operations.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">SQL Server</span>
+                        <span class="skill-tag">SQLite</span>
+                        <span class="skill-tag">Stored Procedures</span>
+                        <span class="skill-tag">Query Optimization</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <h3>Architecture & DevOps</h3>
+                    <p>Deep understanding of Clean Code, SOLID principles, design patterns, and microservices architecture.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Microservices</span>
+                        <span class="skill-tag">SOLID</span>
+                        <span class="skill-tag">Design Patterns</span>
+                        <span class="skill-tag">Clean Code</span>
+                        <span class="skill-tag">Git</span>
+                        <span class="skill-tag">GitHub</span>
+                        <span class="skill-tag">GitLab</span>
+                        <span class="skill-tag">SDLC</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE ==================== -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Professional Experience</h2>
+            <div class="timeline">
+
+                <!-- Job 1 -->
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div class="timeline-company">Atlas Group — Atlas Crisis Management</div>
+                        <span class="timeline-date">Oct 2023 — Present</span>
+                    </div>
+                    <div class="timeline-role">Software Engineer</div>
+                    <div class="timeline-location">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        Abu Dhabi, UAE
+                    </div>
+                    <p class="timeline-desc">
+                        Responsible for gathering requirements, designing and developing BCM and Crisis Management systems (Event Reporting, E-Log, Notifications, etc.), providing analytics and custom reports, supporting and training government clients, fixing bugs, improving and refactoring legacy modules, optimizing system performance, enhancing user experience, and ensuring secure, maintainable web applications aligned with national crisis standards.
+                    </p>
+                </div>
+
+                <!-- Job 2 -->
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div class="timeline-company">Syria International Islamic Bank</div>
+                        <span class="timeline-date">Sep 2023 — Feb 2025</span>
+                    </div>
+                    <div class="timeline-role">Technical Consultant</div>
+                    <div class="timeline-location">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        Remote
+                    </div>
+                    <p class="timeline-desc">
+                        Responsible for monitoring and supporting software systems and applications built on top of the core banking platform, identifying and resolving bugs, assisting in the design and development of new features, enhancing existing modules, training new employees, improving performance and usability, and ensuring reliability and security in line with banking standards.
+                    </p>
+                </div>
+
+                <!-- Job 3 -->
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div class="timeline-company">Syria International Islamic Bank</div>
+                        <span class="timeline-date">Aug 2020 — Sep 2023</span>
+                    </div>
+                    <div class="timeline-role">Senior Software Developer</div>
+                    <div class="timeline-location">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        Damascus, Syria
+                    </div>
+                    <p class="timeline-desc">
+                        Responsible for developing and enhancing internet and mobile banking applications, improving core services and user experience, resolving bugs and issues across banking systems, contributing to the design of new features to boost customer satisfaction, and integrating third-party services to extend functionality and ensure seamless digital banking operations.
+                    </p>
+                </div>
+
+                <!-- Job 4 -->
+                <div class="timeline-item">
+                    <div class="timeline-header">
+                        <div class="timeline-company">WTK</div>
+                        <span class="timeline-date">Aug 2018 — May 2020</span>
+                    </div>
+                    <div class="timeline-role">Software Developer</div>
+                    <div class="timeline-location">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                        Damascus, Syria
+                    </div>
+                    <p class="timeline-desc">
+                        Developed a dynamic web application for managing document archiving workflows across departments, contributed to analyzing business requirements and planning system features, fixed bugs and enhanced functionality in existing internal applications, and worked closely with beneficiaries to gather feedback, deliver improvements, and ensure user satisfaction.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== EDUCATION ==================== -->
+    <section class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Education</h2>
+            <div class="edu-card">
+                <div class="edu-info">
+                    <h3>Bachelor's in Software Engineering</h3>
+                    <div class="edu-university">Damascus University</div>
+                    <div class="edu-location">Damascus, Syria</div>
+                    <p class="edu-detail">Specialist in Software Engineering and Information Systems with a good degree.</p>
+                </div>
+                <span class="edu-date">2013 — 2019</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PROJECTS ==================== -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Key Projects</h2>
+            <div class="projects-grid">
+
+                <div class="project-card">
+                    <h3>Business Continuity Management (BCM) System</h3>
+                    <p>Designed and developed a comprehensive BCM web application to support emergency preparedness and operational resilience for multiple UAE government entities. The system manages risk assessments, continuity plans, incident logs, and recovery strategies. Implemented dynamic forms using ASP.NET and jQuery, built interactive user interfaces, integrated SQL Server for data storage and reporting, and delivered complex reports using SSRS and RDLC.</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>AL-ZAHABI — Mobile &amp; Internet Banking</h3>
+                    <p>Built a comprehensive mobile and internet banking system for individual and corporate clients. Features include account transfers, transaction history, card management (ATM card activation/cancellation), real-time ATM and branch location tracking via interactive maps, integration with the Syrian Company for Payments (SEP) and telecom services. Corporate features include bulk salary payments through structured Excel uploads and multi-account linking.</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>Transfer Companies System</h3>
+                    <p>Designed to integrate money transfer companies as extended branches of the bank, enabling customers to deposit funds, top up digital accounts, and withdraw funds under Central Bank of Syria regulations. Supports transaction validation, error monitoring and correction, reversal handling, and comprehensive reporting and reconciliation tools.</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>SIIB E-Payment Gateway</h3>
+                    <p>Built to serve companies and third parties with bank accounts at SIIB, enabling seamless electronic payment integration. Customers can pay using mobile banking credentials, debit cards, or credit cards. Supports transaction matching, payment reversal, reporting, statistical analysis, and user management.</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>Cash Deposit Machine (CDM) System Integration</h3>
+                    <p>Designed and implemented a custom system to enable cash deposit operations via bank cards or national ID verification. Supports deposits into own or others' accounts, payments to institutional accounts (universities, ISPs), and bill settlements. Developed in-house due to the external vendor's inability to integrate with the bank's core system.</p>
+                </div>
+
+                <div class="project-card">
+                    <h3>Abili — Telecom Transfer Service</h3>
+                    <p>A dynamic service enabling telecom subscribers to transfer funds from bank accounts to telecom company accounts, fully integrated with the Islamic Core Banking System. Ensures data confidentiality, supports custom reporting, and allows flexible configuration of transfer conditions in alignment with policies.</p>
+                </div>
+
+            </div>
+
+            <!-- Other Projects -->
+            <div class="other-projects">
+                <h3>Other Projects</h3>
+                <div class="other-projects-list">
+                    <span class="other-project-tag">Social Web Content Indexing (Facebook Graph)</span>
+                    <span class="other-project-tag">Cash Service for Telecom Companies</span>
+                    <span class="other-project-tag">SEP (Syria E-Payment) Integration</span>
+                    <span class="other-project-tag">SIIB's ATMs Monitoring</span>
+                    <span class="other-project-tag">Client Portal Services</span>
+                    <span class="other-project-tag">Mini-KYC Service</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== REFERENCES ==================== -->
+    <section class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">References</h2>
+            <p class="references-text">Available upon request.</p>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="footer">
+        <div class="container">
+            &copy; 2026 Ahmad Alasmi. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- ==================== SCROLL ANIMATIONS ==================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            document.querySelectorAll('.skill-card, .timeline-item, .project-card, .edu-card, .other-projects').forEach(el => {
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
+
